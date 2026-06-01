@@ -1,0 +1,86 @@
+{
+  "name": "vnc-desktop-sidebar",
+  "displayName": "VNC Desktop Sidebar",
+  "description": "Show the remote VNC desktop in a left-sidebar iframe view.",
+  "version": "0.1.0",
+  "publisher": "intel4coro",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": ["Other"],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onView:vncDesktop.view"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vncDesktopContainer",
+          "title": "Remote Desktop",
+          "icon": "media/desktop.svg"
+        }
+      ]
+    },
+    "views": {
+      "vncDesktopContainer": [
+        {
+          "type": "webview",
+          "id": "vncDesktop.view",
+          "name": "Remote Desktop"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "VNC Desktop",
+      "properties": {
+        "vncDesktop.url": {
+          "type": "string",
+          "default": "",
+          "description": "Explicit URL of the VNC desktop. If empty, the URL is auto-detected from VSCODE_PROXY_URI or JUPYTERHUB_USER/BINDER_LAUNCH_HOST."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "vncDesktop.reload",
+        "title": "Reload Desktop",
+        "category": "VNC Desktop",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "vncDesktop.openExternally",
+        "title": "Open Desktop in Browser Tab",
+        "category": "VNC Desktop",
+        "icon": "$(link-external)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "vncDesktop.reload",
+          "when": "view == vncDesktop.view",
+          "group": "navigation@1"
+        },
+        {
+          "command": "vncDesktop.openExternally",
+          "when": "view == vncDesktop.view",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "vitest run",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.0.0"
+  }
+}
