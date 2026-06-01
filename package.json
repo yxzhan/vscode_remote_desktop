@@ -1,9 +1,13 @@
 {
-  "name": "vnc-desktop-sidebar",
-  "displayName": "VNC Desktop",
+  "name": "vscode-remote-desktop",
+  "displayName": "VSCode Remote Desktop",
   "description": "Open the remote VNC desktop in an editor tab.",
   "version": "0.1.0",
   "publisher": "intel4coro",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yxzhan/vsocode_remote_desktop.git"
+  },
   "engines": {
     "vscode": "^1.75.0"
   },
@@ -37,7 +41,7 @@
       }
     ],
     "configuration": {
-      "title": "VNC Desktop",
+      "title": "VSCode Remote Desktop",
       "properties": {
         "vncDesktop.url": {
           "type": "string",
@@ -50,19 +54,19 @@
       {
         "command": "vncDesktop.open",
         "title": "Open Remote Desktop",
-        "category": "VNC Desktop",
+        "category": "VSCode Remote Desktop",
         "icon": "$(vm)"
       },
       {
         "command": "vncDesktop.reload",
         "title": "Reload Desktop",
-        "category": "VNC Desktop",
+        "category": "VSCode Remote Desktop",
         "icon": "$(refresh)"
       },
       {
         "command": "vncDesktop.openExternally",
         "title": "Open Desktop in Browser Tab",
-        "category": "VNC Desktop",
+        "category": "VSCode Remote Desktop",
         "icon": "$(link-external)"
       }
     ],

@@ -1,4 +1,4 @@
-# VNC Desktop
+# VSCode Remote Desktop
 
 A code-server / VS Code extension that opens the remote VNC desktop in an
 **editor tab** (like opening a file), launched from an icon in the left
@@ -29,13 +29,13 @@ If none resolve, the tab shows configuration instructions.
 ```bash
 npm install
 npm run compile
-npm run package   # produces vnc-desktop-sidebar-0.1.0.vsix
+npm run package   # produces vscode-remote-desktop-0.1.0.vsix
 ```
 
 ## Install into code-server
 
 ```bash
-code-server --install-extension vnc-desktop-sidebar-0.1.0.vsix
+code-server --install-extension vscode-remote-desktop-0.1.0.vsix
 ```
 
 Then reload the window and click the **Remote Desktop** icon in the Activity Bar.
