@@ -5,16 +5,17 @@
   "version": "0.1.0",
   "publisher": "intel4coro",
   "engines": {
-    "vscode": "^1.75.0"
+    "vscode": "^1.105.0"
   },
   "categories": ["Other"],
+  "enabledApiProposals": ["contribSecondarySidebar"],
   "main": "./out/extension.js",
   "activationEvents": [
     "onView:vncDesktop.view"
   ],
   "contributes": {
     "viewsContainers": {
-      "activitybar": [
+      "secondarySidebar": [
         {
           "id": "vncDesktopContainer",
           "title": "Remote Desktop",

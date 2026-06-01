@@ -11,7 +11,23 @@
       "Bash(npm run *)",
       "Bash(echo \"===COMPILE_EXIT $?===\")",
       "Bash(npm test *)",
-      "Bash(echo \"===EXIT $?===\")"
+      "Bash(echo \"===EXIT $?===\")",
+      "Read(//opt/conda/bin/**)",
+      "Read(//home/jovyan/.local/share/code-server/**)",
+      "Bash(/opt/conda/bin/code-server --install-extension /mnt/dev-tools/vscode_remote_deskotp/vnc-desktop-sidebar-0.1.0.vsix)",
+      "Bash(/opt/conda/bin/code-server --list-extensions)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('vscode version:', d.get\\('version'\\)\\); print\\('release:', d.get\\('release'\\)\\)\")",
+      "Bash(/opt/conda/bin/code-server --version)",
+      "Bash(python3 -)",
+      "Bash(/opt/conda/bin/code-server --install-extension /mnt/dev-tools/vscode_remote_deskotp/vnc-desktop-sidebar-0.1.0.vsix --force)",
+      "Bash(/opt/conda/bin/code-server --help)",
+      "Bash(/opt/conda/share/code-server/lib/vscode/bin/remote-cli/code-server --help)",
+      "Bash(python3 -c \"import importlib.metadata as m; eps=[e for e in m.entry_points\\(group='jupyter_serverproxy_servers'\\)]; [print\\(e.name, e.value\\) for e in eps]\")",
+      "Bash(python3 *)",
+      "Bash(rm -f *.vsix)",
+      "Bash(npx vsce *)",
+      "Bash(/opt/conda/bin/code-server --install-extension *.vsix --force)",
+      "Bash(git -c user.email=yanxiangzhan@gmail.com -c user.name=yxzhan commit -q -m 'feat: place desktop view in Secondary Side Bar via proposed API *)"
     ]
   }
 }
