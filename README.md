@@ -34,7 +34,10 @@ npm run package   # produces vscode-remote-desktop-0.1.0.vsix
 
 ## Install into code-server
 
+Download the packaged `.vsix` from the GitHub release, then install it:
+
 ```bash
+curl -LO https://github.com/yxzhan/vscode_remote_desktop/releases/download/v0.1.0/vscode-remote-desktop-0.1.0.vsix
 code-server --install-extension vscode-remote-desktop-0.1.0.vsix
 ```
 

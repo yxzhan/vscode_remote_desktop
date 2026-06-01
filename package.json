@@ -6,7 +6,7 @@
   "publisher": "intel4coro",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yxzhan/vsocode_remote_desktop.git"
+    "url": "https://github.com/yxzhan/vscode_remote_desktop.git"
   },
   "engines": {
     "vscode": "^1.75.0"
