@@ -27,7 +27,9 @@
       "Bash(rm -f *.vsix)",
       "Bash(npx vsce *)",
       "Bash(/opt/conda/bin/code-server --install-extension *.vsix --force)",
-      "Bash(git -c user.email=yanxiangzhan@gmail.com -c user.name=yxzhan commit -q -m 'feat: place desktop view in Secondary Side Bar via proposed API *)"
+      "Bash(git -c user.email=yanxiangzhan@gmail.com -c user.name=yxzhan commit -q -m 'feat: place desktop view in Secondary Side Bar via proposed API *)",
+      "Bash(echo \"===COMPILE $?===\")",
+      "Bash(git -c user.email=yanxiangzhan@gmail.com -c user.name=yxzhan commit -q -m 'feat: open desktop in an editor tab launched from Activity Bar icon *)"
     ]
   }
 }

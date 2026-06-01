@@ -1,21 +1,20 @@
 {
   "name": "vnc-desktop-sidebar",
-  "displayName": "VNC Desktop Sidebar",
-  "description": "Show the remote VNC desktop in a left-sidebar iframe view.",
+  "displayName": "VNC Desktop",
+  "description": "Open the remote VNC desktop in an editor tab.",
   "version": "0.1.0",
   "publisher": "intel4coro",
   "engines": {
-    "vscode": "^1.105.0"
+    "vscode": "^1.75.0"
   },
   "categories": ["Other"],
-  "enabledApiProposals": ["contribSecondarySidebar"],
   "main": "./out/extension.js",
   "activationEvents": [
-    "onView:vncDesktop.view"
+    "onView:vncDesktop.launcher"
   ],
   "contributes": {
     "viewsContainers": {
-      "secondarySidebar": [
+      "activitybar": [
         {
           "id": "vncDesktopContainer",
           "title": "Remote Desktop",
@@ -26,12 +25,17 @@
     "views": {
       "vncDesktopContainer": [
         {
-          "type": "webview",
-          "id": "vncDesktop.view",
+          "id": "vncDesktop.launcher",
           "name": "Remote Desktop"
         }
       ]
     },
+    "viewsWelcome": [
+      {
+        "view": "vncDesktop.launcher",
+        "contents": "Show the remote VNC desktop in an editor tab.\n[Open Remote Desktop](command:vncDesktop.open)"
+      }
+    ],
     "configuration": {
       "title": "VNC Desktop",
       "properties": {
@@ -43,6 +47,12 @@
       }
     },
     "commands": [
+      {
+        "command": "vncDesktop.open",
+        "title": "Open Remote Desktop",
+        "category": "VNC Desktop",
+        "icon": "$(vm)"
+      },
       {
         "command": "vncDesktop.reload",
         "title": "Reload Desktop",
@@ -59,13 +69,20 @@
     "menus": {
       "view/title": [
         {
+          "command": "vncDesktop.open",
+          "when": "view == vncDesktop.launcher",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/title": [
+        {
           "command": "vncDesktop.reload",
-          "when": "view == vncDesktop.view",
+          "when": "activeWebviewPanelId == vncDesktop.panel",
           "group": "navigation@1"
         },
         {
           "command": "vncDesktop.openExternally",
-          "when": "view == vncDesktop.view",
+          "when": "activeWebviewPanelId == vncDesktop.panel",
           "group": "navigation@2"
         }
       ]
